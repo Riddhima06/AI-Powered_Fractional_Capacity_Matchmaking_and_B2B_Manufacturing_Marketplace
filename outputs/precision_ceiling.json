@@ -1,0 +1,167 @@
+{
+ "note": "Development data only (oldest 80%). Out-of-fold predictions from 5-fold time-series CV.",
+ "development_orders": 3403,
+ "development_late": 220,
+ "A_deployable_features": {
+  "Logistic Regression": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.13354500877466066,
+   "roc_auc": 0.5802706555336852,
+   "precision_top_25": 0.32,
+   "precision_top_50": 0.26,
+   "precision_top_100": 0.18
+  },
+  "Random Forest": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.17504674643990673,
+   "roc_auc": 0.7174375062318353,
+   "precision_top_25": 0.28,
+   "precision_top_50": 0.3,
+   "precision_top_100": 0.23
+  },
+  "Gradient Boosting": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.15446245303476683,
+   "roc_auc": 0.6540555861248878,
+   "precision_top_25": 0.2,
+   "precision_top_50": 0.16,
+   "precision_top_100": 0.27
+  },
+  "LightGBM": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.15291398645736262,
+   "roc_auc": 0.6308371524482342,
+   "precision_top_25": 0.32,
+   "precision_top_50": 0.3,
+   "precision_top_100": 0.22
+  },
+  "XGBoost": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.14859227096719485,
+   "roc_auc": 0.6452054566873595,
+   "precision_top_25": 0.24,
+   "precision_top_50": 0.2,
+   "precision_top_100": 0.22
+  }
+ },
+ "B_extra_information": {
+  "7 deployable features": {
+   "Random Forest": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.17504674643990673,
+    "roc_auc": 0.7174375062318353,
+    "precision_top_25": 0.28,
+    "precision_top_50": 0.3,
+    "precision_top_100": 0.23
+   },
+   "LightGBM": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.15291398645736262,
+    "roc_auc": 0.6308371524482342,
+    "precision_top_25": 0.32,
+    "precision_top_50": 0.3,
+    "precision_top_100": 0.22
+   }
+  },
+  "+ number of lines on the same purchase order (ForgeMatch cannot know this)": {
+   "Random Forest": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.23671421240604462,
+    "roc_auc": 0.7363047339791053,
+    "precision_top_25": 0.48,
+    "precision_top_50": 0.46,
+    "precision_top_100": 0.31
+   },
+   "LightGBM": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.20476955229359184,
+    "roc_auc": 0.6706415005151649,
+    "precision_top_25": 0.52,
+    "precision_top_50": 0.5,
+    "precision_top_100": 0.34
+   }
+  },
+  "+ order value, unit price, destination country, product group, manufacturing site (not portable to manufacturing)": {
+   "Random Forest": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.21155713143181062,
+    "roc_auc": 0.7565097290490311,
+    "precision_top_25": 0.4,
+    "precision_top_50": 0.44,
+    "precision_top_100": 0.32
+   },
+   "LightGBM": {
+    "oof_orders": 2835,
+    "oof_late": 206,
+    "pr_auc": 0.179927061488234,
+    "roc_auc": 0.5961687599478557,
+    "precision_top_25": 0.44,
+    "precision_top_50": 0.42,
+    "precision_top_100": 0.31
+   }
+  }
+ },
+ "C_stricter_late_definitions": {
+  "late by 1+ days (current target)": {
+   "oof_orders": 2835,
+   "oof_late": 206,
+   "pr_auc": 0.17504674643990673,
+   "roc_auc": 0.7174375062318353,
+   "precision_top_25": 0.28,
+   "precision_top_50": 0.3,
+   "precision_top_100": 0.23,
+   "positives": 220,
+   "base_rate": 0.06464883925947693
+  },
+  "late by 7+ days": {
+   "oof_orders": 2835,
+   "oof_late": 142,
+   "pr_auc": 0.11062163392164065,
+   "roc_auc": 0.6746389962500589,
+   "precision_top_25": 0.16,
+   "precision_top_50": 0.26,
+   "precision_top_100": 0.18,
+   "positives": 154,
+   "base_rate": 0.04525418748163385
+  },
+  "late by 14+ days": {
+   "oof_orders": 2835,
+   "oof_late": 111,
+   "pr_auc": 0.08331392775722882,
+   "roc_auc": 0.6646459234564961,
+   "precision_top_25": 0.16,
+   "precision_top_50": 0.16,
+   "precision_top_100": 0.13,
+   "positives": 120,
+   "base_rate": 0.03526300323244196
+  },
+  "late by 30+ days": {
+   "oof_orders": 2835,
+   "oof_late": 77,
+   "pr_auc": 0.044605028878540294,
+   "roc_auc": 0.6394526430784588,
+   "precision_top_25": 0.08,
+   "precision_top_50": 0.08,
+   "precision_top_100": 0.08,
+   "positives": 83,
+   "base_rate": 0.024390243902439025
+  }
+ },
+ "D_po_clustering": {
+  "modelling_orders": 4254,
+  "late_orders": 255,
+  "purchase_orders": 2661,
+  "purchase_orders_with_several_lines": 608,
+  "late_orders_in_multi_line_purchase_orders": 242
+ }
+}
