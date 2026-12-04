@@ -1,0 +1,272 @@
+[
+ {
+  "past_orders": 754,
+  "past_late": 98,
+  "typical_qty": 2000.0,
+  "largest_qty": 20000.0,
+  "typical_lead_days": 89.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V01"
+ },
+ {
+  "past_orders": 715,
+  "past_late": 11,
+  "typical_qty": 150.0,
+  "largest_qty": 29672.0,
+  "typical_lead_days": 51.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V02"
+ },
+ {
+  "past_orders": 668,
+  "past_late": 94,
+  "typical_qty": 11173.0,
+  "largest_qty": 249500.0,
+  "typical_lead_days": 120.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V03"
+ },
+ {
+  "past_orders": 356,
+  "past_late": 1,
+  "typical_qty": 369.0,
+  "largest_qty": 31842.0,
+  "typical_lead_days": 78.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V04"
+ },
+ {
+  "past_orders": 347,
+  "past_late": 4,
+  "typical_qty": 672.0,
+  "largest_qty": 41840.0,
+  "typical_lead_days": 116.0,
+  "incoterm": "FCA",
+  "id": "SCMS-V05"
+ },
+ {
+  "past_orders": 326,
+  "past_late": 0,
+  "typical_qty": 13.0,
+  "largest_qty": 5409.0,
+  "typical_lead_days": 287.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V06"
+ },
+ {
+  "past_orders": 317,
+  "past_late": 2,
+  "typical_qty": 10000.0,
+  "largest_qty": 300000.0,
+  "typical_lead_days": 127.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V07"
+ },
+ {
+  "past_orders": 277,
+  "past_late": 2,
+  "typical_qty": 16528.0,
+  "largest_qty": 250000.0,
+  "typical_lead_days": 128.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V08"
+ },
+ {
+  "past_orders": 175,
+  "past_late": 23,
+  "typical_qty": 19992.0,
+  "largest_qty": 159000.0,
+  "typical_lead_days": 130.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V09"
+ },
+ {
+  "past_orders": 109,
+  "past_late": 1,
+  "typical_qty": 1448.0,
+  "largest_qty": 12315.0,
+  "typical_lead_days": 81.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V10"
+ },
+ {
+  "past_orders": 98,
+  "past_late": 4,
+  "typical_qty": 2459.0,
+  "largest_qty": 20000.0,
+  "typical_lead_days": 74.5,
+  "incoterm": "EXW",
+  "id": "SCMS-V11"
+ },
+ {
+  "past_orders": 93,
+  "past_late": 4,
+  "typical_qty": 33144.0,
+  "largest_qty": 515000.0,
+  "typical_lead_days": 113.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V12"
+ },
+ {
+  "past_orders": 70,
+  "past_late": 2,
+  "typical_qty": 2988.0,
+  "largest_qty": 28000.0,
+  "typical_lead_days": 65.5,
+  "incoterm": "EXW",
+  "id": "SCMS-V13"
+ },
+ {
+  "past_orders": 68,
+  "past_late": 1,
+  "typical_qty": 457.5,
+  "largest_qty": 50000.0,
+  "typical_lead_days": 139.5,
+  "incoterm": "CIP",
+  "id": "SCMS-V14"
+ },
+ {
+  "past_orders": 67,
+  "past_late": 0,
+  "typical_qty": 400.0,
+  "largest_qty": 18544.0,
+  "typical_lead_days": 81.0,
+  "incoterm": "CIP",
+  "id": "SCMS-V15"
+ },
+ {
+  "past_orders": 56,
+  "past_late": 1,
+  "typical_qty": 20.0,
+  "largest_qty": 2000.0,
+  "typical_lead_days": 58.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V16"
+ },
+ {
+  "past_orders": 41,
+  "past_late": 1,
+  "typical_qty": 178.0,
+  "largest_qty": 80884.0,
+  "typical_lead_days": 68.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V17"
+ },
+ {
+  "past_orders": 41,
+  "past_late": 2,
+  "typical_qty": 4846.0,
+  "largest_qty": 136980.0,
+  "typical_lead_days": 224.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V18"
+ },
+ {
+  "past_orders": 38,
+  "past_late": 1,
+  "typical_qty": 200.0,
+  "largest_qty": 2500.0,
+  "typical_lead_days": 17.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V19"
+ },
+ {
+  "past_orders": 35,
+  "past_late": 0,
+  "typical_qty": 7882.0,
+  "largest_qty": 171925.0,
+  "typical_lead_days": 145.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V20"
+ },
+ {
+  "past_orders": 28,
+  "past_late": 4,
+  "typical_qty": 315.5,
+  "largest_qty": 2400.0,
+  "typical_lead_days": 69.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V21"
+ },
+ {
+  "past_orders": 23,
+  "past_late": 0,
+  "typical_qty": 392.0,
+  "largest_qty": 5178.0,
+  "typical_lead_days": 104.0,
+  "incoterm": "FCA",
+  "id": "SCMS-V22"
+ },
+ {
+  "past_orders": 21,
+  "past_late": 1,
+  "typical_qty": 1000.0,
+  "largest_qty": 4650.0,
+  "typical_lead_days": 34.5,
+  "incoterm": "EXW",
+  "id": "SCMS-V23"
+ },
+ {
+  "past_orders": 20,
+  "past_late": 0,
+  "typical_qty": 13668.5,
+  "largest_qty": 60000.0,
+  "typical_lead_days": 205.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V24"
+ },
+ {
+  "past_orders": 18,
+  "past_late": 0,
+  "typical_qty": 725.0,
+  "largest_qty": 18311.0,
+  "typical_lead_days": 104.0,
+  "incoterm": "FCA",
+  "id": "SCMS-V25"
+ },
+ {
+  "past_orders": 17,
+  "past_late": 0,
+  "typical_qty": 34.0,
+  "largest_qty": 50000.0,
+  "typical_lead_days": 78.5,
+  "incoterm": "EXW",
+  "id": "SCMS-V26"
+ },
+ {
+  "past_orders": 12,
+  "past_late": 0,
+  "typical_qty": 2956.0,
+  "largest_qty": 8249.0,
+  "typical_lead_days": 54.0,
+  "incoterm": "EXW",
+  "id": "SCMS-V27"
+ },
+ {
+  "past_orders": 12,
+  "past_late": 1,
+  "typical_qty": 575.0,
+  "largest_qty": 4000.0,
+  "typical_lead_days": 29.0,
+  "incoterm": "DDP",
+  "id": "SCMS-V28"
+ },
+ {
+  "past_orders": 10,
+  "past_late": 0,
+  "typical_qty": 320.0,
+  "largest_qty": 10000.0,
+  "typical_lead_days": 107.5,
+  "incoterm": "CIP",
+  "id": "SCMS-V29"
+ },
+ {
+  "past_orders": 9,
+  "past_late": 1,
+  "typical_qty": 2080.0,
+  "largest_qty": 98400.0,
+  "typical_lead_days": 87.5,
+  "incoterm": "EXW",
+  "id": "SCMS-V30"
+ }
+]

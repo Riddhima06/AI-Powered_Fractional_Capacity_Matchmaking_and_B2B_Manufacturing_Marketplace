@@ -1,0 +1,473 @@
+{
+ "trained_at": "2026-11-26T09:38:16",
+ "model_version": "20261126-0938",
+ "task": "Binary classification: will the supplier deliver this order LATE? (1 = late). ForgeMatch ranks suppliers by on-time likelihood = 1 - P(late).",
+ "dataset": {
+  "name": "USAID SCMS Delivery History Dataset (PEPFAR health commodities)",
+  "source_url": "https://data.usaid.gov/api/views/a3rc-nmf6/rows.csv?accessType=DOWNLOAD",
+  "portal_page": "https://data.usaid.gov/HIV-AIDS/Supply-Chain-Shipment-Pricing-Dataset/a3rc-nmf6",
+  "copy_used": "https://github.com/ajitnarsupalli7/supply-chain-eda (identical file in 3 GitHub repos)",
+  "raw_rows": 10324,
+  "raw_columns": 33,
+  "md5": "75ada24f6df3870fda5fde6a2e24cdad",
+  "exact_duplicate_rows": 0,
+  "duplicate_order_ids": 0,
+  "rows_from_rdc_warehouse_removed": 5404,
+  "supplier_delivered_rows": 4920,
+  "missing_shipment_mode": 48,
+  "rows_without_po_date_removed": 328,
+  "rows_with_nonpositive_lead_removed": 338,
+  "modelling_rows": 4254,
+  "vendors_in_modelling_rows": 68,
+  "rows_with_no_prior_supplier_history": 109,
+  "positive_class": "late delivery",
+  "class_distribution": {
+   "on_time": 3999,
+   "late": 255
+  }
+ },
+ "split": {
+  "development_rows": 3403,
+  "development_late": 220,
+  "development_period": [
+   "2006-04-19",
+   "2014-04-10"
+  ],
+  "test_rows": 851,
+  "test_late": 35,
+  "test_period": [
+   "2014-04-11",
+   "2015-08-04"
+  ],
+  "method": "chronological split on PO date (no shuffling) so the test set is the 'future'"
+ },
+ "cv_folds": [
+  {
+   "train_rows": 683,
+   "validation_rows": 680,
+   "validation_late": 57
+  },
+  {
+   "train_rows": 1363,
+   "validation_rows": 680,
+   "validation_late": 73
+  },
+  {
+   "train_rows": 2043,
+   "validation_rows": 680,
+   "validation_late": 45
+  },
+  {
+   "train_rows": 2723,
+   "validation_rows": 680,
+   "validation_late": 27
+  }
+ ],
+ "features": [
+  "log_lead_ratio",
+  "log_qty_vs_typical",
+  "log_qty_vs_largest",
+  "supplier_log_past_orders",
+  "supplier_late_rate",
+  "shipment_mode",
+  "incoterm"
+ ],
+ "feature_groups": {
+  "Supplier track record": [
+   "supplier_log_past_orders",
+   "supplier_late_rate"
+  ],
+  "Order size vs. what the supplier usually handles": [
+   "log_qty_vs_typical",
+   "log_qty_vs_largest"
+  ],
+  "Deadline vs. supplier's typical lead time": [
+   "log_lead_ratio"
+  ],
+  "Transport mode": [
+   "shipment_mode"
+  ],
+  "Delivery terms (Incoterm)": [
+   "incoterm"
+  ]
+ },
+ "population_late_rate": 0.06464883925947693,
+ "models": {
+  "Logistic Regression": {
+   "best_params": {
+    "C": 10
+   },
+   "cv_pr_auc": 0.20546964244939087,
+   "cv_pr_auc_std": 0.10567694078442512,
+   "cv_roc_auc": 0.7257015851052198,
+   "cv_roc_auc_std": 0.1986300234962114,
+   "threshold": 0.2700771182204051,
+   "test": {
+    "roc_auc": 0.8413690476190476,
+    "pr_auc": 0.14999629882180718,
+    "brier": 0.0370083176930404,
+    "threshold": 0.2700771182204051,
+    "accuracy": 0.9565217391304348,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": [
+     [
+      814,
+      2
+     ],
+     [
+      35,
+      0
+     ]
+    ]
+   }
+  },
+  "Decision Tree": {
+   "best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 10
+   },
+   "cv_pr_auc": 0.16908272502910698,
+   "cv_pr_auc_std": 0.07520481045492505,
+   "cv_roc_auc": 0.6268379883938986,
+   "cv_roc_auc_std": 0.13446877673792093,
+   "threshold": 0.2,
+   "test": {
+    "roc_auc": 0.5934173669467788,
+    "pr_auc": 0.08175195766218832,
+    "brier": 0.04294098890311118,
+    "threshold": 0.2,
+    "accuracy": 0.9106933019976499,
+    "precision": 0.08163265306122448,
+    "recall": 0.11428571428571428,
+    "f1": 0.09523809523809523,
+    "confusion_matrix": [
+     [
+      771,
+      45
+     ],
+     [
+      31,
+      4
+     ]
+    ]
+   }
+  },
+  "Random Forest": {
+   "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 5
+   },
+   "cv_pr_auc": 0.21141794130555208,
+   "cv_pr_auc_std": 0.08812649611504124,
+   "cv_roc_auc": 0.7349768291960647,
+   "cv_roc_auc_std": 0.09764730841243889,
+   "threshold": 0.10214470549663165,
+   "test": {
+    "roc_auc": 0.7173494397759104,
+    "pr_auc": 0.16920996200526503,
+    "brier": 0.037430940973661536,
+    "threshold": 0.10214470549663165,
+    "accuracy": 0.8895417156286721,
+    "precision": 0.18947368421052632,
+    "recall": 0.5142857142857142,
+    "f1": 0.27692307692307694,
+    "confusion_matrix": [
+     [
+      739,
+      77
+     ],
+     [
+      17,
+      18
+     ]
+    ],
+    "roc_auc_95ci": [
+     0.6217054253170582,
+     0.8073102214977423
+    ],
+    "pr_auc_95ci": [
+     0.09315108151375591,
+     0.2902852057325144
+    ]
+   }
+  },
+  "Gradient Boosting": {
+   "best_params": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 16,
+    "min_samples_leaf": 50
+   },
+   "cv_pr_auc": 0.20479840263345933,
+   "cv_pr_auc_std": 0.12023260972532449,
+   "cv_roc_auc": 0.6925993078713275,
+   "cv_roc_auc_std": 0.15668294387984696,
+   "threshold": 0.08730266583195519,
+   "test": {
+    "roc_auc": 0.7378326330532213,
+    "pr_auc": 0.09167467291201925,
+    "brier": 0.039842475091114916,
+    "threshold": 0.08730266583195519,
+    "accuracy": 0.9506462984723855,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": [
+     [
+      809,
+      7
+     ],
+     [
+      35,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "baselines": {
+  "Always predict on-time (prevalence)": {
+   "pr_auc": 0.041128084606345476,
+   "roc_auc": 0.5
+  },
+  "Rule: supplier's past late rate only": {
+   "pr_auc": 0.09240139440593774,
+   "roc_auc": 0.7313200280112044
+  }
+ },
+ "best_model": "Random Forest",
+ "selection_rule": "highest mean PR-AUC across 4 time-series CV folds on the development set",
+ "test_metrics_best": {
+  "roc_auc": 0.7173494397759104,
+  "pr_auc": 0.16920996200526503,
+  "brier": 0.037430940973661536,
+  "threshold": 0.10214470549663165,
+  "accuracy": 0.8895417156286721,
+  "precision": 0.18947368421052632,
+  "recall": 0.5142857142857142,
+  "f1": 0.27692307692307694,
+  "confusion_matrix": [
+   [
+    739,
+    77
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "roc_auc_95ci": [
+   0.6217054253170582,
+   0.8073102214977423
+  ],
+  "pr_auc_95ci": [
+   0.09315108151375591,
+   0.2902852057325144
+  ]
+ },
+ "ranking_evaluation": {
+  "base_late_rate": 0.041128084606345476,
+  "late_rate_in_top_10pct_riskiest": 0.2,
+  "share_of_all_late_orders_in_top_20pct_riskiest": 0.5142857142857142,
+  "late_rate_in_safest_50pct": 0.03286384976525822
+ },
+ "calibration_by_quintile": [
+  {
+   "quintile": 1,
+   "mean_predicted_late": 0.012780401294544216,
+   "actual_late_rate": 0.0,
+   "orders": 171
+  },
+  {
+   "quintile": 2,
+   "mean_predicted_late": 0.023308473094323757,
+   "actual_late_rate": 0.041176470588235294,
+   "orders": 170
+  },
+  {
+   "quintile": 3,
+   "mean_predicted_late": 0.037229466962795485,
+   "actual_late_rate": 0.052941176470588235,
+   "orders": 170
+  },
+  {
+   "quintile": 4,
+   "mean_predicted_late": 0.05320089807339665,
+   "actual_late_rate": 0.0058823529411764705,
+   "orders": 170
+  },
+  {
+   "quintile": 5,
+   "mean_predicted_late": 0.11212273311691477,
+   "actual_late_rate": 0.10588235294117647,
+   "orders": 170
+  }
+ ],
+ "permutation_importance": [
+  {
+   "feature": "log_qty_vs_largest",
+   "mean": 0.07224496157196134,
+   "std": 0.020825880760858225
+  },
+  {
+   "feature": "shipment_mode",
+   "mean": 0.055602162659476706,
+   "std": 0.006446044636285962
+  },
+  {
+   "feature": "incoterm",
+   "mean": 0.04689252415303693,
+   "std": 0.012004401358266633
+  },
+  {
+   "feature": "supplier_late_rate",
+   "mean": 0.03988279364198725,
+   "std": 0.028984674933056887
+  },
+  {
+   "feature": "supplier_log_past_orders",
+   "mean": 0.03666154043658471,
+   "std": 0.032323825573522626
+  },
+  {
+   "feature": "log_lead_ratio",
+   "mean": 0.02184440439137154,
+   "std": 0.008563990096646677
+  },
+  {
+   "feature": "log_qty_vs_typical",
+   "mean": 0.0008841704389194044,
+   "std": 0.025622182381155406
+  }
+ ],
+ "risk_bands": {
+  "moderate_above_p_late": 0.06464883925947693,
+  "weak_above_p_late": 0.10214470549663165
+ },
+ "eda": {
+  "late_rate": 0.059943582510578276,
+  "by_shipment_mode": {
+   "Air": {
+    "orders": 3385,
+    "late_rate": 0.0534711964549483
+   },
+   "Ocean": {
+    "orders": 366,
+    "late_rate": 0.17759562841530055
+   },
+   "Truck": {
+    "orders": 458,
+    "late_rate": 0.017467248908296942
+   },
+   "Unknown": {
+    "orders": 45,
+    "late_rate": 0.022222222222222223
+   }
+  },
+  "by_incoterm": {
+   "CIF": {
+    "orders": 3,
+    "late_rate": 0.0
+   },
+   "CIP": {
+    "orders": 267,
+    "late_rate": 0.003745318352059925
+   },
+   "DAP": {
+    "orders": 9,
+    "late_rate": 0.0
+   },
+   "DDP": {
+    "orders": 879,
+    "late_rate": 0.1285551763367463
+   },
+   "DDU": {
+    "orders": 12,
+    "late_rate": 0.0
+   },
+   "EXW": {
+    "orders": 2694,
+    "late_rate": 0.05085374907201188
+   },
+   "FCA": {
+    "orders": 390,
+    "late_rate": 0.010256410256410256
+   }
+  },
+  "by_quantity_quintile": [
+   {
+    "range": "(0.999, 125.0]",
+    "orders": 853,
+    "late_rate": 0.02813599062133646
+   },
+   {
+    "range": "(125.0, 821.4]",
+    "orders": 849,
+    "late_rate": 0.01060070671378092
+   },
+   {
+    "range": "(821.4, 3169.2]",
+    "orders": 850,
+    "late_rate": 0.08352941176470588
+   },
+   {
+    "range": "(3169.2, 13000.0]",
+    "orders": 854,
+    "late_rate": 0.06674473067915691
+   },
+   {
+    "range": "(13000.0, 515000.0]",
+    "orders": 848,
+    "late_rate": 0.11084905660377359
+   }
+  ],
+  "supplier_late_rate_spread_(suppliers_with_100+_orders)": {
+   "suppliers": 10,
+   "min_late_rate": 0.0,
+   "max_late_rate": 0.14641744548286603
+  },
+  "by_year": {
+   "2006": {
+    "orders": 27,
+    "late_rate": 0.07407407407407407
+   },
+   "2007": {
+    "orders": 125,
+    "late_rate": 0.064
+   },
+   "2008": {
+    "orders": 359,
+    "late_rate": 0.008356545961002786
+   },
+   "2009": {
+    "orders": 588,
+    "late_rate": 0.034013605442176874
+   },
+   "2010": {
+    "orders": 575,
+    "late_rate": 0.1582608695652174
+   },
+   "2011": {
+    "orders": 451,
+    "late_rate": 0.06651884700665188
+   },
+   "2012": {
+    "orders": 488,
+    "late_rate": 0.07172131147540983
+   },
+   "2013": {
+    "orders": 676,
+    "late_rate": 0.042899408284023666
+   },
+   "2014": {
+    "orders": 709,
+    "late_rate": 0.03244005641748942
+   },
+   "2015": {
+    "orders": 256,
+    "late_rate": 0.0546875
+   }
+  }
+ }
+}
