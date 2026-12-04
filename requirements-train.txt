@@ -1,0 +1,6 @@
+# Extra packages for RETRAINING the model, the precision analysis and running the tests.
+-r requirements.txt
+matplotlib==3.11.2
+lightgbm==4.7.0
+xgboost==3.4.1
+pytest==9.2.0
