@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}ML model{% endblock %}
+{% block page %}model{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="wrap page stack" id="model-root"><div class="panel"><div class="skeleton"></div></div></div>
+{% endblock %}

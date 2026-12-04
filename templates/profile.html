@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Company profile{% endblock %}
+{% block page %}profile{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="page-head"><div><h1>Company profile</h1><p>Buyers only see you in match results after you list at least one process and material.</p></div><a class="btn btn-ghost" id="view-public" href="#">View as buyers see it</a></div>
+  <form id="profile-form" class="stack" novalidate>
+    <div class="panel"><h2>Company</h2><div class="form-grid">
+      <div class="field"><label for="company_name">Company name</label><input id="company_name" name="company_name"><div class="field-error"></div></div>
+      <div class="field"><label for="location">City</label><select id="location" name="location"></select><div class="field-error"></div></div>
+      <div class="field full"><label for="about">About</label><textarea id="about" name="about" maxlength="600"></textarea><div class="field-error"></div></div></div></div>
+    <div class="panel"><h2>Capabilities</h2><div class="stack">
+      <div class="field"><span class="label">Manufacturing processes</span><div class="checks" id="processes"></div><div class="field-error" data-for="processes"></div></div>
+      <div class="field"><span class="label">Materials</span><div class="checks" id="materials"></div><div class="field-error" data-for="materials"></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="machines">Machines</label><input id="machines" name="machines" placeholder="5-axis CNC mill, CNC lathe"><div class="hint">Separate with commas.</div><div class="field-error"></div></div>
+        <div class="field"><label for="certifications">Certifications</label><input id="certifications" name="certifications" placeholder="ISO 9001, IATF 16949"><div class="hint">Separate with commas.</div><div class="field-error"></div></div>
+      </div></div></div>
+    <div class="panel"><h2>Capacity and terms</h2><div class="form-grid">
+      <div class="field"><label for="capacity">Monthly capacity (units)</label><input id="capacity" name="capacity" type="number" min="1"><div class="field-error"></div></div>
+      <div class="field"><label for="minimum_order">Minimum order quantity</label><input id="minimum_order" name="minimum_order" type="number" min="1"><div class="field-error"></div></div>
+      <div class="field"><label for="lead_time_days">Typical lead time (days)</label><input id="lead_time_days" name="lead_time_days" type="number" min="1"><div class="field-error"></div></div>
+      <div class="field"><label for="best_tolerance_mm">Tightest tolerance you can hold (mm)</label><input id="best_tolerance_mm" name="best_tolerance_mm" type="number" step="0.001" min="0.001"><div class="field-error"></div></div>
+      <div class="field"><label for="incoterm">Delivery terms (Incoterm)</label><select id="incoterm" name="incoterm"></select><div class="field-error"></div></div></div></div>
+    <div class="panel"><h2>Track record</h2>
+      <div class="notice warn" style="margin-bottom:16px">These five numbers are inputs to the ML model. They are self-reported here and are <b>not verified</b>. Leave at 0 / empty if you have no history; the profile will show "new supplier".</div>
+      <div class="form-grid">
+        <div class="field"><label for="past_orders">Orders delivered so far</label><input id="past_orders" name="past_orders" type="number" min="0"><div class="field-error"></div></div>
+        <div class="field"><label for="past_late_orders">...of which delivered late</label><input id="past_late_orders" name="past_late_orders" type="number" min="0"><div class="field-error"></div></div>
+        <div class="field"><label for="typical_order_qty">Typical order size (units)</label><input id="typical_order_qty" name="typical_order_qty" type="number" min="1"><div class="field-error"></div></div>
+        <div class="field"><label for="largest_order_qty">Largest order delivered (units)</label><input id="largest_order_qty" name="largest_order_qty" type="number" min="1"><div class="field-error"></div></div></div></div>
+    <div class="form-error hidden"></div>
+    <div class="row"><button class="btn btn-primary btn-lg" type="submit">Save profile</button></div>
+  </form>
+</div>
+{% endblock %}

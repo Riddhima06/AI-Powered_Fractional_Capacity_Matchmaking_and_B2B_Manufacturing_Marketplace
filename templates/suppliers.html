@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Suppliers{% endblock %}
+{% block page %}suppliers{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="page-head"><div><h1>Supplier directory</h1><p>Browse manufacturer profiles. To get suppliers ranked for a specific part, create a requirement and run matching.</p></div>
+    <div class="small muted" id="dir-count"></div></div>
+  <div class="panel" style="margin-bottom:18px"><div class="toolbar" style="margin:0">
+    <div class="field grow"><label for="d-q">Search by name</label><input id="d-q" type="search" placeholder="e.g. casting"></div>
+    <div class="field"><label for="d-proc">Process</label><select id="d-proc"></select></div>
+    <div class="field"><label for="d-mat">Material</label><select id="d-mat"></select></div>
+    <div class="field"><label for="d-city">City</label><select id="d-city"></select></div>
+    <div class="field"><label for="d-cert">Certification</label><select id="d-cert"></select></div>
+    <div class="field"><label for="d-sort">Sort by</label><select id="d-sort"><option value="name">Name</option><option value="capacity">Capacity (high to low)</option><option value="lead">Lead time (short to long)</option></select></div>
+    <label class="check" style="margin-bottom:4px"><input type="checkbox" id="d-demo" checked> Include demo profiles</label>
+  </div></div>
+  <div id="dir-list" class="grid cols-2"></div>
+</div>
+{% endblock %}

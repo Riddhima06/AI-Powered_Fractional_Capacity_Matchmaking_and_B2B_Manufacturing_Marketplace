@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Requirements{% endblock %}
+{% block page %}requirement{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="page-head"><div><h1>New manufacturing requirement</h1><p>Describe the part. ForgeMatch will filter suppliers, then rank the eligible ones with the trained model.</p></div></div>
+  <div class="split">
+    <form class="panel" id="req-form" novalidate>
+      <div class="form-grid">
+        <div class="field full"><label for="product">Component / product</label><input id="product" name="product" maxlength="120" placeholder="e.g. Gearbox housing"><div class="field-error"></div></div>
+        <div class="field"><label for="process">Manufacturing process</label><select id="process" name="process"></select><div class="field-error"></div></div>
+        <div class="field"><label for="material">Material</label><select id="material" name="material"></select><div class="field-error"></div></div>
+        <div class="field"><label for="quantity">Quantity (units)</label><input id="quantity" name="quantity" type="number" min="1" step="1" placeholder="500"><div class="field-error"></div></div>
+        <div class="field"><label for="tolerance_mm">Tolerance (mm, optional)</label><input id="tolerance_mm" name="tolerance_mm" type="number" step="0.001" min="0.001" placeholder="0.05"><div class="hint">Suppliers who cannot hold this tolerance are excluded.</div><div class="field-error"></div></div>
+        <div class="field"><label for="deadline">Needed by</label><input id="deadline" name="deadline" type="date"><div class="hint" id="lead-hint">Pick a date to see the lead time.</div><div class="field-error"></div></div>
+        <div class="field"><label for="delivery_mode">Delivery mode</label><select id="delivery_mode" name="delivery_mode"></select><div class="hint">A model input: delivery mode changes late-delivery risk in the training data.</div><div class="field-error"></div></div>
+        <div class="field"><label for="location">Delivery city</label><select id="location" name="location"></select><div class="field-error"></div></div>
+        <div class="field"><label for="category">Product category</label><select id="category" name="category"></select><div class="field-error"></div></div>
+        <div class="field full"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" maxlength="500"></textarea><div class="field-error"></div></div>
+      </div>
+      <div class="form-error hidden" style="margin-top:14px"></div>
+      <div class="row" style="margin-top:18px"><button class="btn btn-primary btn-lg" type="submit">Find manufacturers</button></div>
+    </form>
+    <div class="panel flush">
+      <div class="panel-head"><h2>My requirements</h2></div>
+      <div id="req-list"><div class="empty"><div class="skeleton"></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

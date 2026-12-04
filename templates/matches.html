@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Supplier matches{% endblock %}
+{% block page %}matches{% endblock %}
+{% block content %}
+<div class="wrap page" data-rid="{{ rid }}">
+  <div class="page-head">
+    <div><h1>Ranked suppliers</h1><div id="req-chips" class="req-chips"></div></div>
+    <div class="row"><a class="btn btn-ghost" href="/requirement">All requirements</a><a class="btn btn-ghost" href="/rfqs" id="rfq-link">RFQs &amp; quotes</a><button class="btn btn-dark" id="rematch-btn">Re-run model</button></div>
+  </div>
+  <div id="match-summary"></div>
+  <div class="toolbar hidden" id="toolbar">
+    <div class="field"><label for="sort">Sort by</label><select id="sort">
+      <option value="rank">ML rank (default)</option><option value="distance">Distance to delivery city</option><option value="lead">Typical lead time</option>
+      <option value="headroom">Capacity headroom</option><option value="name">Company name</option></select></div>
+    <div class="field"><label for="f-fit">Suitability</label><select id="f-fit"><option value="">All</option><option value="Strong">Strong only</option><option value="Moderate">Strong + moderate</option></select></div>
+    <div class="field"><label for="f-dist">Max distance (km)</label><input id="f-dist" type="number" min="0" placeholder="any"></div>
+    <div class="field"><label for="f-cert">Certification</label><select id="f-cert"><option value="">Any</option></select></div>
+    <div class="grow"></div>
+    <div class="small muted" id="shown-count"></div>
+  </div>
+  <div id="match-list" class="match-list"><div class="panel"><div class="row"><div class="spinner"></div> Running the trained model on eligible suppliers...</div></div></div>
+</div>
+<div class="compare-bar hidden" id="compare-bar"><span id="compare-count"></span><button class="btn btn-primary btn-sm" id="compare-go">Compare</button><button class="btn btn-ghost-dark btn-sm" id="compare-clear">Clear</button></div>
+{% endblock %}

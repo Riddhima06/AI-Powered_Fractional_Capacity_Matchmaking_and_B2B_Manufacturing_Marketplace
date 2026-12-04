@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Find the manufacturer most likely to deliver your order on time.</h1>
+      <p>ForgeMatch filters suppliers that cannot make your part, then ranks the rest with a machine-learning model trained on thousands of real procurement orders. Every ranking comes with the reasons behind it.</p>
+      <div class="row" id="hero-cta"></div>
+    </div>
+    <aside class="model-card" id="model-card" aria-label="Model summary"><div class="skeleton"></div></aside>
+  </div>
+</section>
+<section class="statbar"><div class="wrap" id="statbar"></div></section>
+<div class="wrap page stack">
+  <div class="panel">
+    <h2>How a match works</h2>
+    <div class="flow">
+      <div><h3>Hard filters</h3><p>Suppliers that lack the process, material, capacity, minimum order or tolerance are removed first.</p></div>
+      <div><h3>Pair features</h3><p>For each remaining supplier, the order and the supplier's track record become seven model inputs.</p></div>
+      <div><h3>Model prediction</h3><p>The trained model estimates the chance each supplier delivers late. Ranking uses only that output.</p></div>
+      <div><h3>Explained result</h3><p>A what-if check shows which factors raised or lowered each supplier's score.</p></div>
+    </div>
+  </div>
+  <div class="grid cols-2" id="recent"></div>
+</div>
+{% endblock %}

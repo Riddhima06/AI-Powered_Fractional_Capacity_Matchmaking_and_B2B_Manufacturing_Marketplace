@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block page %}auth{% endblock %}
+{% block content %}
+<div class="wrap"><div class="auth-wrap panel">
+  <div class="tabs" role="tablist"><button class="active" data-tab="login">Sign in</button><button data-tab="register">Create account</button></div>
+  <form id="login-form" class="stack" style="margin-top:20px" novalidate>
+    <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" required><div class="field-error"></div></div>
+    <div class="field"><label for="l-pw">Password</label><input id="l-pw" name="password" type="password" autocomplete="current-password" required><div class="field-error"></div></div>
+    <div class="form-error hidden"></div>
+    <button class="btn btn-dark btn-lg" type="submit">Sign in</button>
+    {% if demo_accounts %}<div class="demo-box small">
+      <div class="label">Demo accounts (password <code>demo1234</code>)</div>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn btn-ghost btn-sm" data-demo="buyer@demo.com">Buyer</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-demo="supplier01@demo.com">Manufacturer (sample profile)</button>
+      </div>
+    </div>{% endif %}
+  </form>
+  <form id="register-form" class="stack hidden" style="margin-top:20px" novalidate>
+    <div class="field"><label>I am a</label>
+      <div class="checks"><label class="check"><input type="radio" name="role" value="BUYER" checked> Buyer</label><label class="check"><input type="radio" name="role" value="MANUFACTURER"> Manufacturer</label></div><div class="field-error"></div></div>
+    <div class="field"><label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name"><div class="field-error"></div></div>
+    <div class="field hidden" id="company-field"><label for="r-company">Company name</label><input id="r-company" name="company_name"><div class="field-error"></div></div>
+    <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"><div class="field-error"></div></div>
+    <div class="field"><label for="r-pw">Password</label><input id="r-pw" name="password" type="password" autocomplete="new-password"><div class="hint">At least 8 characters.</div><div class="field-error"></div></div>
+    <div class="form-error hidden"></div>
+    <button class="btn btn-dark btn-lg" type="submit">Create account</button>
+  </form>
+</div></div>
+{% endblock %}
