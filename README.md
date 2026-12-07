@@ -1,4 +1,4 @@
-# ForgeMatch - ML-Ranked Manufacturing Supplier Matchmaking (version 2)
+# ForgeMatch - ML-Ranked Manufacturing Supplier Matchmaking 
 
 ForgeMatch connects **buyers** who need a part manufactured with **manufacturers** who can make it. A buyer describes the part (process, material, quantity, tolerance, deadline, location). ForgeMatch removes suppliers that cannot do the job, then **ranks the rest with a trained machine-learning model** that predicts delivery risk, and explains each ranking. Buyers send RFQs, manufacturers reply with quotations, and buyers compare and accept or reject them.
 
@@ -193,3 +193,6 @@ The database is created on first run (`database/forgematch.db`; delete it to res
 
 ## 10. Future scope
 Record real outcomes of accepted ForgeMatch orders and retrain on them (the one change that could substantially improve precision); verify supplier credentials; add process-specific features once manufacturing data exists; PO and shipment-level features; notifications and messaging; migrations and a production database.
+
+
+Deployed on render : https://forgematch.onrender.com/
